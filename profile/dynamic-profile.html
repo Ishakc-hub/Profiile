@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile Lookup</title>
+<style>
+  :root{
+    --ink:#1b1f23;
+    --paper:#f6f4ef;
+    --card:#ffffff;
+    --line:#d8d3c7;
+    --accent:#3a5a78;
+    --accent-soft:#e7edf2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--paper);
+    font-family:'Courier New', Consolas, monospace;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 16px;
+  }
+  .wrap{
+    width:100%;
+    max-width:440px;
+  }
+  .label{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:6px;
+  }
+  h1{
+    font-size:22px;
+    margin:0 0 20px;
+    letter-spacing:1px;
+  }
+  form{
+    display:flex;
+    gap:8px;
+    margin-bottom:24px;
+  }
+  input[type="text"]{
+    flex:1;
+    padding:12px 14px;
+    border:2px solid var(--ink);
+    background:var(--card);
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+  }
+  input[type="text"]:focus{
+    border-color:var(--accent);
+  }
+  button{
+    padding:12px 18px;
+    border:2px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    font-family:inherit;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+  button:hover{
+    background:var(--accent);
+    border-color:var(--accent);
+  }
+  .card{
+    border:2px solid var(--ink);
+    background:var(--card);
+    padding:24px;
+    display:none;
+  }
+  .card.show{ display:block; }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dashed var(--line);
+    padding:8px 0;
+    font-size:14px;
+  }
+  .row:last-child{ border-bottom:none; }
+  .row span:first-child{
+    color:#6b6b6b;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-size:11px;
+    align-self:center;
+  }
+  .avatar{
+    width:56px;height:56px;
+    border-radius:50%;
+    background:var(--accent-soft);
+    color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;font-weight:bold;
+    margin-bottom:14px;
+  }
+  .empty{
+    border:2px dashed var(--line);
+    padding:20px;
+    text-align:center;
+    color:#7a7a7a;
+    font-size:13px;
+    display:none;
+  }
+  .empty.show{ display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">Directory</div>
+  <h1>Enter a name to view profile</h1>
+
+  <form id="searchForm">
+    <input type="text" id="nameInput" placeholder="e.g. Asha Karki" autocomplete="off">
+    <button type="submit">Find</button>
+  </form>
+
+  <div class="card" id="card"></div>
+  <div class="empty" id="empty">No profile found for that name. Try: Asha Karki, Rohan Shrestha, Maya Gurung.</div>
+</div>
+
+<script>
+  // Sample profile data — replace or extend this with your own records.
+  const profiles = {
+    "asha karki": {
+      name: "Asha Karki",
+      role: "Product Designer",
+      email: "asha.karki@example.com",
+      location: "Patan, Nepal",
+      joined: "March 2022"
+    },
+    "rohan shrestha": {
+      name: "Rohan Shrestha",
+      role: "Backend Engineer",
+      email: "rohan.shrestha@example.com",
+      location: "Kathmandu, Nepal",
+      joined: "July 2021"
+    },
+    "maya gurung": {
+      name: "Maya Gurung",
+      role: "Marketing Lead",
+      email: "maya.gurung@example.com",
+      location: "Pokhara, Nepal",
+      joined: "January 2023"
+    }
+  };
+
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('nameInput');
+  const card = document.getElementById('card');
+  const empty = document.getElementById('empty');
+
+  function initials(name){
+    return name.split(' ').map(w => w[0]).join('').toUpperCase();
+  }
+
+  function render(profile){
+    card.innerHTML = `
+      <div class="avatar">${initials(profile.name)}</div>
+      <div class="row"><span>Name</span><span>${profile.name}</span></div>
+      <div class="row"><span>Role</span><span>${profile.role}</span></div>
+      <div class="row"><span>Email</span><span>${profile.email}</span></div>
+      <div class="row"><span>Location</span><span>${profile.location}</span></div>
+      <div class="row"><span>Joined</span><span>${profile.joined}</span></div>
+    `;
+    card.classList.add('show');
+    empty.classList.remove('show');
+  }
+
+  function showEmpty(){
+    card.classList.remove('show');
+    empty.classList.add('show');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const key = input.value.trim().toLowerCase();
+    if (!key) return;
+    const profile = profiles[key];
+    if (profile) render(profile);
+    else showEmpty();
+  });
+</script>
+</body>
+</html>
